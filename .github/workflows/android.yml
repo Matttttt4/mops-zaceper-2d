@@ -1,0 +1,42 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust and Android targets
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi
+
+      - name: Setup Java & Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install NDK and cargo-quad-apk
+        run: |
+          sdkmanager "ndk;25.2.9519653" "build-tools;33.0.2" "platforms;android-33"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/25.2.9519653" >> $GITHUB_ENV
+          cargo install cargo-quad-apk
+
+      - name: Copy system Cyrillic font
+        run: |
+          mkdir -p assets
+          cp /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf assets/font.ttf
+
+      - name: Build APK
+        run: |
+          cargo quad-apk build --release
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mops-zaceper-apk
+          path: target/android-artifacts/release/apk/*.apk
