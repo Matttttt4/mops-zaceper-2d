@@ -17,13 +17,12 @@ jobs:
         with:
           targets: aarch64-linux-android,armv7-linux-androideabi
 
-      - name: Setup Java & Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install NDK and cargo-quad-apk
+      - name: Configure Android SDK, NDK and cargo-quad-apk
         run: |
-          sdkmanager "ndk;25.2.9519653" "build-tools;33.0.2" "platforms;android-33"
-          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/25.2.9519653" >> $GITHUB_ENV
+          echo "ANDROID_HOME=/usr/local/lib/android/sdk" >> $GITHUB_ENV
+          NDK_DIR=$(ls -d /usr/local/lib/android/sdk/ndk/* | tail -n 1)
+          echo "ANDROID_NDK_HOME=$NDK_DIR" >> $GITHUB_ENV
+          echo "/usr/local/lib/android/sdk/cmdline-tools/latest/bin" >> $GITHUB_PATH
           cargo install cargo-quad-apk
 
       - name: Copy system Cyrillic font
