@@ -7,12 +7,10 @@ edition = "2021"
 macroquad = "0.4"
 
 [package.metadata.android]
-package = "com.mops.zaceper"
-label = "Мопс Зацепер"
+package_name = "com.mops.zaceper"
+app_name = "Мопс Зацепер"
 icon = "icon.png"
 fullscreen = true
 orientation = "landscape"
-
-[package.metadata.android.sdk]
 min_sdk_version = 21
 target_sdk_version = 33
