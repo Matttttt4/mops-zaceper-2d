@@ -1,0 +1,18 @@
+[package]
+name = "mops_zaceper"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+macroquad = "0.4"
+
+[package.metadata.android]
+package = "com.mops.zaceper"
+label = "Мопс Зацепер"
+icon = "icon.png"
+fullscreen = true
+orientation = "landscape"
+
+[package.metadata.android.sdk]
+min_sdk_version = 21
+target_sdk_version = 33
