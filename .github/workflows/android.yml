@@ -28,7 +28,8 @@ jobs:
           BIN_DIR="$NDK_DIR/toolchains/llvm/prebuilt/linux-x86_64/bin"
           ln -sf "$BIN_DIR/llvm-ar" "$BIN_DIR/arm-linux-androideabi-ar"
           ln -sf "$BIN_DIR/llvm-ar" "$BIN_DIR/aarch64-linux-android-ar"
-          cargo install cargo-quad-apk 
+          cargo install cargo-quad-apk
+ 
 
       - name: Copy system Cyrillic font
         run: |
