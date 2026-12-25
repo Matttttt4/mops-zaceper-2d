@@ -26,7 +26,9 @@ jobs:
           echo "ANDROID_NDK_HOME=$NDK_DIR" >> $GITHUB_ENV
           echo "NDK_HOME=$NDK_DIR" >> $GITHUB_ENV
           BIN_DIR="$NDK_DIR/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          ln -sf "$BIN_DIR/llvm-ar" "$BIN_DIR/arm-linux-androideabi-ar"
           ln -sf "$BIN_DIR/llvm-ar" "$BIN_DIR/aarch64-linux-android-ar"
+          ln -sf "$BIN_DIR/ld.lld" "$BIN_DIR/arm-linux-androideabi-ld"
           ln -sf "$BIN_DIR/ld.lld" "$BIN_DIR/aarch64-linux-android-ld"
           cargo install cargo-quad-apk
 
